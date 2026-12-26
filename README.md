@@ -1,38 +1,68 @@
-# RK LOSTREALM Store
+# Rickshaw Rush Pakistan
 
-A small game store made with HTML, CSS and JavaScript, with no UI library.
+A 2D side-view arcade driving game set on Pakistani streets.
+Developed by Rohit Kumar.
 
-## Games
+**Play:** https://rickshaw-rush-pakistan.netlify.app/
 
-| Game | Type | Status |
-|---|---|---|
-| Rickshaw Rush Pakistan | 2D | [Play free](https://rickshaw-rush-pakistan.netlify.app/) |
-| The Last Trace | 3D | Coming soon |
+## Tech stack
 
-Rickshaw Rush Pakistan is developed by Rohit Kumar.
+| Part | Technology |
+|---|---|
+| Language | TypeScript |
+| UI | React 19, Lucide icons |
+| Game graphics | HTML Canvas 2D |
+| Styling | Tailwind CSS 4 |
+| Audio | Web Audio API and browser speech |
+| Saving | localStorage |
+| Build tool | Vite |
 
-## Features
+## File structure
 
-- Video previews with a sound button
-- Gaming mouse cursor and 2.5D tilt effect
-- Game information pages
-- Keyboard and mobile controls for Rickshaw Rush
+```
+rickshaw-rush/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── public/assets/
+│   ├── audio/          # optional voice clips and manifest
+│   └── dialogues/      # passenger dialogue (JSON)
+└── src/
+    ├── main.tsx        # entry point
+    ├── App.tsx         # screens and game state
+    ├── index.css
+    ├── components/
+    │   ├── HudOverlay.tsx       # score, fuel, touch buttons
+    │   ├── Modals.tsx           # menus and popups
+    │   ├── RickshawPreview.tsx  # rickshaw preview
+    │   └── TitleEmblem.tsx      # title logo
+    └── game/
+        ├── engine.ts      # game loop and physics
+        ├── renderer.ts    # canvas drawing
+        ├── rules.ts       # game rules
+        ├── rules.test.ts  # tests
+        ├── audio.ts       # sound and music
+        ├── dialogue.ts    # passenger lines
+        ├── storage.ts     # save progress
+        └── types.ts       # shared types
+```
 
-## Files
+## Run locally
 
-- `index.html`: store page
-- `game.html`: Rickshaw Rush information
-- `last-trace.html`: The Last Trace information
-- `style.css`: design
-- `script.js`: video, sound and cursor
-- `assets/`: images and videos
+```bash
+npm install
+npm run dev
+```
 
-## Run
+Open http://localhost:3000.
 
-Open `index.html` in a browser.
+If `npm install` shows an `esbuild` conflict, set `esbuild` to `^0.28.0` in `package.json`.
 
-## Publish with GitHub Pages
+## Build
 
-1. Upload all files and the `assets` folder to a repository, with `index.html` at the top level.
-2. Open **Settings > Pages**.
-3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+```bash
+npm run build
+```
+
+The finished site is in the `dist` folder.
